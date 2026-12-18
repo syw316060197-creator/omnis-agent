@@ -1,0 +1,40 @@
+{
+  "name": "omnis-agent",
+  "version": "4.0.2-interaction-preview",
+  "private": true,
+  "type": "module",
+  "description": "A local-first agent workspace with a persistent execution service",
+  "main": "dist/desktop/main.js",
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "scripts": {
+    "dev": "tsx --import ./scripts/dev-env.mjs src/server/main.ts",
+    "dev:ui": "vite --host 127.0.0.1",
+    "build": "node src/server/build-native.mjs && tsc -p tsconfig.node.json && node scripts/build-assets.mjs && vite build",
+    "typecheck": "tsc -p tsconfig.node.json --noEmit && vue-tsc -p tsconfig.ui.json --noEmit",
+    "test": "node --import tsx --test --test-concurrency=1 tests/*.test.ts",
+    "start": "node dist/server/main.js",
+    "desktop": "electron .",
+    "backup:create": "node scripts/data-backup.mjs backup",
+    "backup:verify": "node scripts/data-backup.mjs verify",
+    "backup:restore": "node scripts/data-backup.mjs restore",
+    "package:desktop": "node scripts/package-desktop.mjs",
+    "package:web": "node scripts/package-web.mjs"
+  },
+  "dependencies": {
+    "@jitl/quickjs-wasmfile-release-sync": "0.32.0",
+    "lucide-vue-next": "^0.577.0",
+    "quickjs-emscripten-core": "0.32.0",
+    "vue": "3.5.47"
+  },
+  "devDependencies": {
+    "@types/node": "^22.19.0",
+    "@vitejs/plugin-vue": "^6.0.4",
+    "electron": "45.6.1",
+    "tsx": "^4.21.0",
+    "typescript": "^5.9.3",
+    "vite": "8.4.1",
+    "vue-tsc": "^3.2.6"
+  }
+}
